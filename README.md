@@ -2,7 +2,7 @@
 
 A small app for the daily savings challenge, for any year from 2027 to 2036. Each day, save any unused amount from ₹1 to ₹365. Complete all 365 numbers and you will have saved **₹66,795**.
 
-**Open the app:** https://YOUR-USERNAME.github.io/savings-365/
+**Open the app:**  https://shekhar2161.github.io/savings-365/
 
 ## Features
 
