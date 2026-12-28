@@ -1,0 +1,26 @@
+body{margin:0}[hidden]{display:none!important}*{box-sizing:border-box}
+/* layout: total on top, entry row, number grid, month calendar */
+:root{--bg:#f3f6f4;--card:#fff;--fg:#15231e;--mut:#566a62;--line:#cfdbd5;--acc:#0b6b50;--on:#fff;--bad:#a8321f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1714;--card:#17221e;--fg:#e7f0ec;--mut:#9db1a9;--line:#2e403a;--acc:#4cc7a0;--on:#06231a;--bad:#ff9b8a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1714;--card:#17221e;--fg:#e7f0ec;--mut:#9db1a9;--line:#2e403a;--acc:#4cc7a0;--on:#06231a;--bad:#ff9b8a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+h1,h2,.big{font-family:"Space Grotesk",system-ui,sans-serif;margin:0}
+h1{font-size:20px}h2{font-size:16px;margin-bottom:8px}
+.big{font-size:40px;color:var(--acc);font-variant-numeric:tabular-nums}
+.mut{color:var(--mut);margin:0}
+progress{width:100%;accent-color:var(--acc)}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+label{display:grid;gap:2px;flex:1;min-width:130px;color:var(--mut);font-size:13px}
+input,select,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;min-width:0}
+button{cursor:pointer}button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+#msg{min-height:1.5em;margin:0}#msg.bad{color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:4px}
+.grid button{padding:8px 0;font-size:13px;font-variant-numeric:tabular-nums}
+.grid button.done{background:var(--acc);color:var(--on);border-color:var(--acc);opacity:1}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin-top:8px}
+.cal div{border:1px solid var(--line);border-radius:6px;background:var(--card);min-height:48px;font-size:12px;color:var(--mut)}
+.cal .h{border:0;background:none;min-height:0}.cal .x{visibility:hidden}
+.cal b{display:block;color:var(--acc);font-size:14px}
+textarea{width:100%;box-sizing:border-box;margin-top:8px;font:13px monospace;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}.yr{max-width:160px;margin-block:8px}.row{display:flex;flex-wrap:wrap;gap:8px}

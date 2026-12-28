@@ -1,48 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{margin:0}[hidden]{display:none!important}*{box-sizing:border-box}</style>
 <title>365 savings challenge</title>
 <meta name="claude:search" content="A 2027 daily savings tracker for the 1 to 365 rupee challenge. Enter the amount you saved and that number gets ticked and cannot be used again. Shows total saved, a number grid and a monthly calendar.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
-<style>
-/* layout: total on top, entry row, number grid, month calendar */
-:root{--bg:#f3f6f4;--card:#fff;--fg:#15231e;--mut:#566a62;--line:#cfdbd5;--acc:#0b6b50;--on:#fff;--bad:#a8321f}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1714;--card:#17221e;--fg:#e7f0ec;--mut:#9db1a9;--line:#2e403a;--acc:#4cc7a0;--on:#06231a;--bad:#ff9b8a;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0f1714;--card:#17221e;--fg:#e7f0ec;--mut:#9db1a9;--line:#2e403a;--acc:#4cc7a0;--on:#06231a;--bad:#ff9b8a;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif}
-main{max-width:640px;margin:auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
-h1,h2,.big{font-family:"Space Grotesk",system-ui,sans-serif;margin:0}
-h1{font-size:20px}h2{font-size:16px;margin-bottom:8px}
-.big{font-size:40px;color:var(--acc);font-variant-numeric:tabular-nums}
-.mut{color:var(--mut);margin:0}
-progress{width:100%;accent-color:var(--acc)}
-form{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
-label{display:grid;gap:2px;flex:1;min-width:130px;color:var(--mut);font-size:13px}
-input,select,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;min-width:0}
-button{cursor:pointer}button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
-button:disabled{opacity:.5;cursor:default}
-#msg{min-height:1.5em;margin:0}#msg.bad{color:var(--bad)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:4px}
-.grid button{padding:8px 0;font-size:13px;font-variant-numeric:tabular-nums}
-.grid button.done{background:var(--acc);color:var(--on);border-color:var(--acc);opacity:1}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin-top:8px}
-.cal div{border:1px solid var(--line);border-radius:6px;background:var(--card);min-height:48px;font-size:12px;color:var(--mut)}
-.cal .h{border:0;background:none;min-height:0}.cal .x{visibility:hidden}
-.cal b{display:block;color:var(--acc);font-size:14px}
-textarea{width:100%;box-sizing:border-box;margin-top:8px;font:13px monospace;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}.row{display:flex;flex-wrap:wrap;gap:8px}
-</style>
+<link rel="stylesheet" href="style.css">
 </head><body>
 <main>
 <header>
-  <h1>365 savings challenge, 2027</h1>
+  <h1>365 savings challenge</h1>
+  <label class="yr">Year<select id="year"></select></label>
   <p class="big" id="total">₹0</p>
   <p class="mut" id="sub"></p>
   <progress id="bar" max="66795" value="0" aria-label="Amount saved"></progress>
 </header>
 <section>
   <form id="f">
-    <label>Date<input type="date" id="date" min="2027-01-01" max="2027-12-31" required></label>
+    <label>Date<input type="date" id="date" min="2027-01-01" max="2036-12-31" required></label>
     <label>Amount saved (1–365)<input type="text" id="num" inputmode="numeric" maxlength="3" placeholder="e.g. 25" autocomplete="off"></label>
     <button type="button" class="go" id="save">Save</button>
     <button type="button" id="del" hidden>Remove this day</button>
@@ -57,89 +31,5 @@ textarea{width:100%;box-sizing:border-box;margin-top:8px;font:13px monospace;col
 <div class="row"><button type="button" id="backup">Copy backup code</button><button type="button" id="restore">Restore</button></div>
 <p id="bmsg" class="mut" role="status"></p></section>
 </main>
-<script>
-const $=id=>document.getElementById(id);
-const M=['January','February','March','April','May','June','July','August','September','October','November','December'];
-let days={},col=null;
-const pad=n=>String(n).padStart(2,'0');
-let picked=false;
-function today(){const t=new Date(),d=`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;return d<'2027-01-01'?'2027-01-01':d>'2027-12-31'?'2027-12-31':d}
-$('date').value=today();
-M.forEach((m,i)=>$('month').add(new Option(m+' 2027',i)));
-$('month').value=+$('date').value.slice(5,7)-1;
-const cells=[];
-for(let n=1;n<=365;n++){const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{$('num').value=n;say(`₹${n} selected. Press Save.`);$('f').scrollIntoView({block:'center'})};$('grid').append(b);cells.push(b)}
-function say(s,bad){$('msg').textContent=s;$('msg').className=bad?'bad':''}
-function dateOf(n){return Object.keys(days).find(d=>days[d]===n)}
-const nice=d=>`${+d.slice(8)} ${M[+d.slice(5,7)-1]}`;
-function render(){
-  const v=Object.values(days),sum=v.reduce((a,b)=>a+b,0);
-  $('total').textContent='₹'+sum.toLocaleString('en-IN');
-  $('sub').textContent=`${v.length} of 365 days · ₹${(66795-sum).toLocaleString('en-IN')} to go`;
-  $('bar').value=sum;
-  const used=new Set(v);
-  cells.forEach((b,i)=>{const u=used.has(i+1);b.disabled=u;b.className=u?'done':'';b.title=u?'Saved on '+nice(dateOf(i+1)):''});
-  const m=+$('month').value,c=$('cal');c.textContent='';
-  const add=(cls,text,amt)=>{const d=document.createElement('div');d.className=cls;d.textContent=text;if(amt){const b=document.createElement('b');b.textContent='₹'+amt;d.append(b)}c.append(d)};
-  ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d=>add('h',d));
-  for(let i=new Date(2027,m,1).getDay();i>0;i--)add('x','');
-  for(let d=1,L=new Date(2027,m+1,0).getDate();d<=L;d++)add('',d,days[`2027-${pad(m+1)}-${pad(d)}`]);
-  $('del').hidden=!days[$('date').value];
-}
-function load(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}}
-function keep(){try{localStorage.setItem('s365',JSON.stringify(days));localStorage.setItem('s365p',JSON.stringify(pending))}catch{}}
-let pending=load('s365p');
-async function sync(date){
-  if(!col||!(date in pending))return;
-  const n=pending[date];
-  try{n?await col.doc(date).set({n}):await col.doc(date).delete();if(pending[date]===n){delete pending[date];keep()}}
-  catch{say('Saved on this device. It has not reached your account yet.',true)}
-}
-function write(date,n){
-  if(n)days[date]=n;else delete days[date];
-  pending[date]=n;keep();render();
-  say(n?`Saved ₹${n} for ${nice(date)}.`:`Removed ${nice(date)}.`);
-  sync(date);
-}
-function add(){
-  const date=$('date').value,raw=$('num').value,n=Number(raw),used=dateOf(n);
-  if(!date)return say('Choose a date.',true);
-  if(n<1||n>365)return say('Type a whole number from 1 to 365.',true);
-  if(days[date])return say(`${nice(date)} already has ₹${days[date]}. Remove it first to change it.`,true);
-  if(used)return say(`₹${n} was already used on ${nice(used)}. Pick another number.`,true);
-  $('month').value=+date.slice(5,7)-1;$('num').value='';write(date,n);
-}
-$('num').oninput=()=>{$('num').value=$('num').value.replace(/\D/g,'')};
-$('num').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
-$('save').onclick=add;
-$('f').onsubmit=e=>e.preventDefault();
-$('del').onclick=()=>write($('date').value,0);
-$('date').onchange=()=>{picked=!!$('date').value&&$('date').value!==today();render()};
-function refresh(){if(picked||$('date').value===today())return;$('date').value=today();$('month').value=+today().slice(5,7)-1;render()}
-document.addEventListener('visibilitychange',refresh);setInterval(refresh,30000);$('month').onchange=render;
-const tell=s=>$('bmsg').textContent=s;
-$('backup').onclick=async()=>{
-  const n=Object.keys(days).length;
-  if(!n)return tell('Nothing to back up yet.');
-  const c=$('code');c.value=JSON.stringify(days);
-  try{await navigator.clipboard.writeText(c.value);tell(`Copied ${n} days. Paste it somewhere safe.`)}
-  catch{c.select();tell(document.execCommand('copy')?`Copied ${n} days. Paste it somewhere safe.`:'Press and hold the code, then choose Select all and Copy.')}
-};
-$('restore').onclick=()=>{
-  let data;
-  try{data=JSON.parse($('code').value.trim())}catch{}
-  if(!data||typeof data!=='object'||Array.isArray(data))return tell('That is not a complete backup code. Paste the whole code and try again.');
-  let added=0,skipped=0;
-  for(const [d,n] of Object.entries(data)){
-    if(days[d]===n)continue;
-    const real=/^2027-\d\d-\d\d$/.test(d)&&new Date(d+'T00:00:00Z').toJSON()?.startsWith(d);
-    if(!real||!Number.isInteger(n)||n<1||n>365||days[d]||dateOf(n)){skipped++;continue}
-    write(d,n);added++;
-  }
-  tell(`Restored ${added} days.`+(skipped?` Skipped ${skipped} that clash with current entries or are invalid.`:''));
-};
-days=load('s365');
-say('Ready. Enter the amount you saved.');
-render();
-</script>
+<script src="script.js"></script>
 </body></html>
