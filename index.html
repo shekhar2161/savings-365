@@ -1,35 +1,77 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>365 savings challenge</title>
-<meta name="claude:search" content="A 2027 daily savings tracker for the 1 to 365 rupee challenge. Enter the amount you saved and that number gets ticked and cannot be used again. Shows total saved, a number grid and a monthly calendar.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css">
-</head><body>
-<main>
-<header>
-  <h1>365 savings challenge</h1>
-  <label class="yr">Year<select id="year"></select></label>
-  <p class="big" id="total">₹0</p>
-  <p class="mut" id="sub"></p>
-  <progress id="bar" max="66795" value="0" aria-label="Amount saved"></progress>
-</header>
-<section>
-  <form id="f">
-    <label>Date<input type="date" id="date" min="2027-01-01" max="2036-12-31" required></label>
-    <label>Amount saved (1–365)<input type="text" id="num" inputmode="numeric" maxlength="3" placeholder="e.g. 25" autocomplete="off"></label>
-    <button type="button" class="go" id="save">Save</button>
-    <button type="button" id="del" hidden>Remove this day</button>
-  </form>
-  <p id="msg" role="status"></p>
-</section>
-<section><h2>Numbers</h2><p class="mut">Filled numbers are used. Tap a free one to select it.</p><div class="grid" id="grid" style="margin-top:8px"></div></section>
-<section><h2>Calendar</h2><select id="month" aria-label="Month"></select><div class="cal" id="cal"></div></section>
-<section><h2>Backup and restore</h2>
-<p class="mut">Back up: copy the code and keep it somewhere safe, such as a WhatsApp chat with yourself. Restore: paste that code here.</p>
-<textarea id="code" rows="4" aria-label="Backup code" spellcheck="false"></textarea>
-<div class="row"><button type="button" id="backup">Copy backup code</button><button type="button" id="restore">Restore</button></div>
-<p id="bmsg" class="mut" role="status"></p></section>
-</main>
-<script src="script.js"></script>
-</body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>365 savings challenge</title>
+    <meta
+      name="claude:search"
+      content="A 2027 daily savings tracker for the 1 to 365 rupee challenge. Enter the amount you saved and that number gets ticked and cannot be used again. Shows total saved, a number grid and a monthly calendar."
+    />
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>365 savings challenge</h1>
+        <label class="yr">Year<select id="year"></select></label>
+        <p class="big" id="total">₹0</p>
+        <p class="mut" id="sub"></p>
+        <progress id="bar" max="66795" value="0" aria-label="Amount saved"></progress>
+      </header>
+      <section>
+        <form id="f">
+          <label
+            >Date<input type="date" id="date" min="2027-01-01" max="2036-12-31" required
+          /></label>
+          <label
+            >Amount saved (1–365)<input
+              type="text"
+              id="num"
+              inputmode="numeric"
+              maxlength="3"
+              placeholder="e.g. 25"
+              autocomplete="off"
+          /></label>
+          <button type="button" class="go" id="save">Save</button>
+          <button type="button" id="del" hidden>Remove this day</button>
+        </form>
+        <p id="msg" role="status"></p>
+      </section>
+      <section>
+        <h2>Numbers</h2>
+        <p class="mut">Filled numbers are used. Tap a free one to select it.</p>
+        <div class="grid" id="grid" style="margin-top: 8px"></div>
+      </section>
+      <section>
+        <h2>Calendar</h2>
+        <select id="month" aria-label="Month"></select>
+        <div class="cal" id="cal"></div>
+      </section>
+      <section>
+        <h2>Backup and restore</h2>
+        <p class="mut">
+          Back up: copy the code and keep it somewhere safe, such as a WhatsApp chat with
+          yourself. Restore: paste that code here.
+        </p>
+        <textarea
+          id="code"
+          rows="4"
+          aria-label="Backup code"
+          spellcheck="false"
+        ></textarea>
+        <div class="row">
+          <button type="button" id="backup">Copy backup code</button
+          ><button type="button" id="restore">Restore</button>
+        </div>
+        <p id="bmsg" class="mut" role="status"></p>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
